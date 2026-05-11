@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abel Teenstra — Photography</title>
+  <meta name="description" content="Professionele fotografie die jouw verhaal vastlegt. Evenementen, steden en landschappen.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══ LOADER ══════════════════════════════════════════════ -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader__bar-track">
+      <div class="loader__bar"></div>
+    </div>
+    <div class="loader__content">
+      <div class="loader__counter">
+        <span id="loader-count">0</span><span class="loader__pct">%</span>
+      </div>
+      <div class="loader__words">
+        <span class="loader__word">Capturing</span>
+        <span class="loader__word">Light</span>
+        <span class="loader__word">Moments</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CURSOR ══════════════════════════════════════════════ -->
+  <div id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+  </div>
+
+  <!-- ═══ NAVIGATION ══════════════════════════════════════════ -->
+  <nav id="main-nav" aria-label="Hoofdnavigatie">
+    <div class="nav__logo">
+      <a href="#chapter-0" class="logo__link">
+        Abel <em>Teenstra</em>
+      </a>
+    </div>
+    <ul class="nav__chapters">
+      <li><a href="#chapter-0" data-chapter="0" class="nav__dot active" aria-label="Home"><span>Home</span></a></li>
+      <li><a href="#chapter-1" data-chapter="1" class="nav__dot" aria-label="Verhaal"><span>Verhaal</span></a></li>
+      <li><a href="#chapter-2" data-chapter="2" class="nav__dot" aria-label="Werk"><span>Werk</span></a></li>
+      <li><a href="#chapter-3" data-chapter="3" class="nav__dot" aria-label="Journal"><span>Journal</span></a></li>
+      <li><a href="#chapter-4" data-chapter="4" class="nav__dot" aria-label="Contact"><span>Contact</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- ═══ CHAPTER 0 — HERO ════════════════════════════════════ -->
+  <section id="chapter-0" class="chapter chapter--hero">
+    <div class="hero__bg-wrapper">
+      <img class="hero__bg"
+           src="images/6807b206be1aec7c9e4d6410_hero-v1-bg-cinemaflow-webflow-template.avif"
+           alt="" role="presentation" fetchpriority="high">
+    </div>
+    <div class="hero__overlay"></div>
+
+    <div class="hero__content">
+      <p class="hero__eyebrow">Photography by</p>
+      <h1 class="hero__title">
+        <span class="hero__line">Abel</span>
+        <span class="hero__line hero__line--italic">Teenstra</span>
+      </h1>
+      <p class="hero__tagline">Professionele fotografie die jouw verhaal vastlegt.</p>
+      <button class="btn btn--ghost hero__cta" data-scroll-to="chapter-2">Bekijk werk</button>
+    </div>
+
+    <div class="hero__scroll-hint" aria-hidden="true">
+      <span class="scroll-hint__line"></span>
+      <span class="scroll-hint__text">Scroll</span>
+    </div>
+  </section>
+
+  <!-- ═══ TIMELINE — scroll journey ══════════════════════════════ -->
+  <section id="chapter-timeline" class="chapter chapter--timeline">
+    <div class="timeline__track">
+
+      <div class="timeline__line">
+        <div class="timeline__fill" id="timeline-fill"></div>
+      </div>
+
+      <div class="timeline__item timeline__item--left">
+        <figure class="timeline__photo">
+          <img src="images/68d15b07afd35109d0cc6568_Twilight Serenity at a Local Eatery.avif"
+               alt="Twilight Serenity at a Local Eatery" loading="lazy">
+        </figure>
+        <div class="timeline__node"></div>
+      </div>
+
+      <div class="timeline__item timeline__item--right">
+        <div class="timeline__node"></div>
+        <figure class="timeline__photo">
+          <img src="images/6807f5d3c0b0dd4019bdc212_testimonial-image-01-cinemaflow-webflow-template.avif"
+               alt="" loading="lazy">
+        </figure>
+      </div>
+
+      <div class="timeline__item timeline__item--left">
+        <figure class="timeline__photo">
+          <img src="images/680fad510f922c90cbd87133_above-the-gridlines-lightbox-image-cinemaflow-webflow-template.avif"
+               alt="" loading="lazy">
+        </figure>
+        <div class="timeline__node"></div>
+      </div>
+
+      <div class="timeline__item timeline__item--right">
+        <div class="timeline__node"></div>
+        <figure class="timeline__photo">
+          <img src="images/680f935d33dad6413f913d61_project-results-right-image-cinemaflow-webflow-template.avif"
+               alt="" loading="lazy">
+        </figure>
+      </div>
+
+      <div class="timeline__item timeline__item--left">
+        <figure class="timeline__photo">
+          <img src="images/6807da995b2b579e1f07a271_cta-v1-cinemaflow-webflow-template.avif"
+               alt="" loading="lazy">
+        </figure>
+        <div class="timeline__node"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ CHAPTER 1 — INTRO ═══════════════════════════════════ -->
+  <section id="chapter-1" class="chapter chapter--intro">
+    <div class="intro__split">
+      <div class="intro__image-col">
+        <div class="intro__image-frame">
+          <img src="images/68d144a90d497ed4650a2643_Team Images 03.webp"
+               alt="Abel Teenstra — fotograaf" loading="lazy">
+        </div>
+      </div>
+      <div class="intro__text-col">
+        <p class="chapter-label">Hoofdstuk 01 — De Blik Achter de Lens</p>
+        <h2 class="section-title">
+          Ik fotografeer geen<br>momenten —<br><em>ik bewaar ze.</em>
+        </h2>
+        <p class="body-text">
+          Werkend tussen stad en landschap, vang ik licht, sfeer en het beslissende moment.
+          Evenementen, urbane texturen, open horizonten — elke opdracht is een nieuw verhaal.
+        </p>
+        <div class="intro__stats">
+          <div class="stat">
+            <span class="stat__num">8+</span>
+            <span class="stat__label">Jaar ervaring</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">340+</span>
+            <span class="stat__label">Projecten</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">3</span>
+            <span class="stat__label">Disciplines</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CHAPTER 2 — PORTFOLIO (horizontal filmstrip) ════════ -->
+  <section id="chapter-2" class="chapter chapter--portfolio">
+    <div class="portfolio__pin-target" id="portfolio-pin">
+      <div class="portfolio__header">
+        <p class="chapter-label">Hoofdstuk 02 — Het Werk</p>
+        <div class="portfolio__header-row">
+          <h2 class="section-title">Geselecteerde <em>frames</em></h2>
+          <span class="portfolio__counter" id="portfolio-label">01 / 06</span>
+        </div>
+      </div>
+
+      <div class="portfolio__track-wrap">
+        <div class="portfolio__track" id="portfolio-track">
+
+          <div class="portfolio__card">
+            <img src="images/68d15b07afd35109d0cc6568_Twilight Serenity at a Local Eatery.avif"
+                 alt="Twilight Serenity at a Local Eatery" loading="lazy">
+            <div class="card__info">
+              <h3>Twilight Serenity</h3>
+              <p>Evenementen</p>
+            </div>
+          </div>
+
+          <div class="portfolio__card">
+            <img src="images/68d15b07c9568a7e8a302397_Urban Contemplation.avif"
+                 alt="Urban Contemplation" loading="lazy">
+            <div class="card__info">
+              <h3>Urban Contemplation</h3>
+              <p>Steden</p>
+            </div>
+          </div>
+
+          <div class="portfolio__card">
+            <img src="images/68d15b07f6d1b42571e8a6a6_Moody Stairwell Portrait.avif"
+                 alt="Moody Stairwell Portrait" loading="lazy">
+            <div class="card__info">
+              <h3>Moody Stairwell</h3>
+              <p>Steden</p>
+            </div>
+          </div>
+
+          <div class="portfolio__card">
+            <img src="images/68d15b081bdd0ec1cde572de_Solitary Journey Scene.avif"
+                 alt="Solitary Journey Scene" loading="lazy">
+            <div class="card__info">
+              <h3>Solitary Journey</h3>
+              <p>Landschap</p>
+            </div>
+          </div>
+
+          <div class="portfolio__card">
+            <img src="images/68d15b087597ae9ef0e7ddad_Serene Urban Setting with Elderly Man (1).avif"
+                 alt="Serene Urban Setting with Elderly Man" loading="lazy">
+            <div class="card__info">
+              <h3>Serene Urban</h3>
+              <p>Evenementen</p>
+            </div>
+          </div>
+
+          <div class="portfolio__card">
+            <img src="images/68d15b08f2ad5eb7b55226ed_Blurred Motion at Modern Bus Stop-p-130x130q80.jpg"
+                 alt="Blurred Motion at Modern Bus Stop" loading="lazy">
+            <div class="card__info">
+              <h3>Blurred Motion</h3>
+              <p>Steden</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="portfolio__progress-bar">
+        <div class="portfolio__progress-fill" id="portfolio-progress"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CHAPTER 3 — JOURNAL ══════════════════════════════════ -->
+  <section id="chapter-3" class="chapter chapter--journal">
+    <div class="journal__inner">
+      <p class="chapter-label">Hoofdstuk 03 — Journal</p>
+      <h2 class="section-title">Notities uit<br><em>het veld</em></h2>
+
+      <div class="journal__grid">
+
+        <article class="journal__card journal__card--featured">
+          <a href="#" class="card__link">
+            <div class="card__image-wrap">
+              <img src="images/680fad515f11841f72350543_above-the-gridlines-featured-image-cinemaflow-webflow-template.avif"
+                   alt="Above the Gridlines" loading="lazy">
+            </div>
+            <div class="card__body">
+              <span class="card__tag">Urbaan</span>
+              <h3>Above the Gridlines</h3>
+              <p>Patronen in de geometrie van de moderne stad bij gouden uur.</p>
+              <span class="card__arrow">→</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="journal__card">
+          <a href="#" class="card__link">
+            <div class="card__image-wrap">
+              <img src="images/680fcf383257d59aba687009_framed-in-fog-and-focus-thumbnail-cinemaflow-webflow-template.avif"
+                   alt="Framed in Fog and Focus" loading="lazy">
+            </div>
+            <div class="card__body">
+              <span class="card__tag">Landschap</span>
+              <h3>Framed in Fog</h3>
+              <p>Vroege ochtenden, mist en het geduld van landschapsfotografie.</p>
+              <span class="card__arrow">→</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="journal__card">
+          <a href="#" class="card__link">
+            <div class="card__image-wrap">
+              <img src="images/68d144a90d497ed4650a2457_Blog Image 05-p-130x130q80.jpg"
+                   alt="Blog: Het Beslissende Moment" loading="lazy">
+            </div>
+            <div class="card__body">
+              <span class="card__tag">Evenementen</span>
+              <h3>Het Beslissende Moment</h3>
+              <p>Over anticipatie, instinct en wat een eventfoto tijdloos maakt.</p>
+              <span class="card__arrow">→</span>
+            </div>
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CHAPTER 4 — CONTACT ══════════════════════════════════ -->
+  <section id="chapter-4" class="chapter chapter--contact">
+    <div class="contact__bg-wrapper">
+      <img src="images/68079ba9999beeb898c739b2_footer-cta-cinemaflow-webflow-template.avif"
+           alt="" role="presentation" loading="lazy">
+      <div class="contact__overlay"></div>
+    </div>
+    <div class="contact__inner">
+      <p class="chapter-label">Hoofdstuk 04 — Laten We Samenwerken</p>
+      <h2 class="section-title">Start jouw<br><em>verhaal.</em></h2>
+
+      <form class="contact__form" id="contact-form" novalidate>
+        <div class="form__row">
+          <div class="form__field">
+            <label for="name">Naam</label>
+            <input type="text" id="name" name="name" placeholder="Jouw naam" required>
+            <span class="field__line"></span>
+          </div>
+          <div class="form__field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="jouw@email.nl" required>
+            <span class="field__line"></span>
+          </div>
+        </div>
+        <div class="form__field">
+          <label for="project-type">Type project</label>
+          <select id="project-type" name="project-type">
+            <option value="">Selecteer een categorie</option>
+            <option value="event">Evenement</option>
+            <option value="urban">Stad / Urbaan</option>
+            <option value="landscape">Landschap</option>
+            <option value="quote">Offerte aanvragen</option>
+            <option value="other">Anders</option>
+          </select>
+          <span class="field__line"></span>
+        </div>
+        <div class="form__field">
+          <label for="message">Bericht</label>
+          <textarea id="message" name="message" rows="4" placeholder="Vertel me over jouw project..."></textarea>
+          <span class="field__line"></span>
+        </div>
+        <button type="submit" class="btn btn--primary" id="submit-btn">Verstuur bericht</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ════════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="footer__inner">
+      <p class="footer__copy">© 2026 Abel Teenstra Photography</p>
+      <nav class="footer__social" aria-label="Social media">
+        <a href="#" class="social__link" aria-label="Instagram">Instagram</a>
+        <a href="#" class="social__link" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" class="social__link" aria-label="Facebook">Facebook</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
